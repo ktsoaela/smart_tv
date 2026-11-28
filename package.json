@@ -40,10 +40,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Smart TV",
-      "artifactName": "Smart-TV-Setup.${ext}"
+      "artifactName": "Smart-TV-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Smart-TV.${ext}"
+      "artifactName": "Smart-TV-${version}.${ext}"
     }
   }
 }
