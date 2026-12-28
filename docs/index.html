@@ -769,33 +769,32 @@
     }
     .specs dd { margin: 8px 0 0; color: var(--muted); max-width: 46ch; }
 
-    #run { padding-top: 40px; }
-    .runs { max-width: 640px; }
-    .run {
+    #start { padding-top: 40px; scroll-margin-top: 48px; }
+    .start {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .start-lede { margin: 14px 0 26px; max-width: 46ch; color: var(--muted); font-size: 18px; }
+    .downloads { display: grid; gap: 12px; }
+    .btn-block { justify-content: space-between; gap: 16px; min-height: 56px; }
+    .btn .meta { font-size: 15px; font-weight: 500; opacity: 0.72; }
+    .download-note { margin: 16px 0 0; color: var(--muted); font-size: 16px; }
+    .download-note a { color: var(--warm); overflow-wrap: anywhere; }
+    .start-aside h3 { margin: 10px 0; font-size: 22px; font-weight: 600; }
+    .start-aside p { margin: 0 0 16px; color: var(--muted); }
+    .start-aside .download-note { margin: 16px 0 0; }
+    pre {
+      margin: 0;
+      padding: 20px 22px;
+      border-radius: 18px;
       background: #10131a;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 26px;
+      overflow-x: auto;
+      font: 15px/1.6 Consolas, "Cascadia Mono", ui-monospace, monospace;
     }
-    .os {
-      margin: 0;
-      color: var(--warm);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .run h3 {
-      margin: 8px 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 36px;
-    }
-    .run p { margin: 0 0 16px; color: var(--muted); }
-    .note { margin: 14px 0 0; font-size: 14px; }
-    .note a { color: var(--warm); }
-    .fine { margin: 22px 0 0; color: var(--faint); font-size: 14px; }
-    .fine a { color: var(--warm); }
+    code { font: 0.88em Consolas, "Cascadia Mono", ui-monospace, monospace; }
 
     .site-foot {
       border-top: 1px solid var(--line);
@@ -822,7 +821,7 @@
     .legal { margin-top: 28px; font-size: 13px; color: var(--faint); }
 
     @media (max-width: 980px) {
-      .hero-grid, .story-grid, .foot, .specs { grid-template-columns: 1fr; }
+      .hero-grid, .story-grid, .start, .foot, .specs { grid-template-columns: minmax(0, 1fr); }
       .specs div, .specs div:nth-child(even) {
         padding: 22px 0;
         border-left: 0;
@@ -879,7 +878,7 @@
         <a href="guide.md">Guide</a>
       </nav>
       <div class="bar-end">
-        <a class="btn btn-fill" href="#run">Run it</a>
+        <a class="btn btn-fill" href="#start">Download</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       </div>
     </div>
@@ -966,7 +965,7 @@
         <a href="#apps"><b>03</b> Apps</a>
         <a href="#files"><b>04</b> My PC</a>
         <a href="#sources"><b>05</b> Sources</a>
-        <a href="#run"><b>06</b> Run it</a>
+        <a href="#start"><b>06</b> Quick start</a>
       </div>
     </nav>
 
@@ -1130,23 +1129,33 @@
       </div>
     </section>
 
-    <section id="run">
-      <div class="wrap">
-        <div class="center-head">
-          <p class="kicker">Run it</p>
-          <h2>Open the launcher.</h2>
-          <p>Run the installer, then open Smart TV from the Start menu or the desktop.</p>
+    <section id="start">
+      <div class="wrap start">
+        <div>
+          <h2>Quick start</h2>
+          <p class="start-lede">Download the Windows app, run the installer, then open Smart TV from the Start menu. The browser version runs from the unpacked zip.</p>
+          <div class="downloads">
+            <a class="btn btn-fill btn-block" data-dl-win href="https://github.com/ktsoaela/smart_tv/releases/latest/download/Smart-TV-Setup.exe">
+              <span>Download for Windows</span>
+              <span class="meta">.exe installer</span>
+            </a>
+            <a class="btn btn-line btn-block" href="https://github.com/ktsoaela/smart_tv/archive/refs/heads/electron.zip">
+              <span>Browser version</span>
+              <span class="meta">.zip</span>
+            </a>
+          </div>
+          <p class="download-note">
+            Browser version: install Python 3, unzip, then run <code>py server.py</code> in the folder. Keys and TV setup are in the <a href="guide.md">guide</a>.
+            All releases: <a href="https://github.com/ktsoaela/smart_tv/releases/latest">github.com/ktsoaela/smart_tv/releases</a>
+          </p>
         </div>
-        <div class="runs">
-          <article class="run">
-            <p class="os">Windows</p>
-            <h3>Full-screen app</h3>
-            <p>Takes the display. Sites open inside the window, and the remote’s Back closes them. The downloaded exe does not need Node.js.</p>
-            <p><a class="btn btn-fill" data-dl-win id="dl-win-name" href="https://github.com/ktsoaela/smart_tv/releases/latest/download/Smart-TV-Setup.exe">Smart-TV-Setup.exe</a></p>
-            <p class="note"><a href="electron.md">Windows app guide</a></p>
-          </article>
-        </div>
-        <p class="fine">A demo with no PC features is <code>index.html</code> in the repository. Running it in a browser, keys, the network address, and Google TV hardware are in the <a href="guide.md">guide</a>. Source is on <a href="https://github.com/ktsoaela/smart_tv">GitHub</a>.</p>
+        <aside class="start-aside">
+          <h3>Build from source</h3>
+          <p>Node.js 20+ on Windows 10 or 11.</p>
+          <pre>npm install
+npm run dist</pre>
+          <p class="download-note">Installer lands in <code>dist/</code>. To run it without installing, use <code>npm start</code>. More in the <a href="electron.md">Windows app guide</a>.</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -1163,7 +1172,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#apps">Apps</a></li>
           <li><a href="#files">My PC</a></li>
-          <li><a href="#run">Run it</a></li>
+          <li><a href="#start">Quick start</a></li>
         </ul>
       </div>
       <div>
@@ -1292,8 +1301,6 @@
           for (var j = 0; j < links.length; j++) {
             links[j].href = setup.browser_download_url;
           }
-          var nameEl = document.getElementById("dl-win-name");
-          if (nameEl) nameEl.textContent = setup.name;
         })
         .catch(function () {});
     }());
