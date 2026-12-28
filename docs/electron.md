@@ -18,7 +18,7 @@ If `npm install` finishes but `npm start` says Electron isn't installed, run `no
 | --- | --- |
 | Full-screen TV | `npm start` |
 | Windowed, for development | `npm run dev` |
-| Installer (`dist/Smart TV Setup 13.0.0.exe`) | `npm run dist` |
+| Installer (`dist/Smart-TV-Setup-1.13.0.exe`) | `npm run dist` |
 | Single portable `.exe` | `npm run dist:portable` |
 
 ## Leaving the TV

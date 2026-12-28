@@ -33,11 +33,19 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: npm run build:win
 
+      # Fixed name for releases/latest/download/Smart-TV-Setup.exe
+      - name: Copy installer to its fixed name
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          Copy-Item "dist/Smart-TV-Setup-$version.exe" dist/Smart-TV-Setup.exe -Force -ErrorAction Stop
+
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: windows-installer
           path: |
+            dist/Smart-TV-Setup.exe
             dist/*-Setup-*.exe
             dist/latest*.yml
           if-no-files-found: error

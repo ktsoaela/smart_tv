@@ -1,7 +1,7 @@
 {
   "name": "smart-tv",
   "productName": "Smart TV",
-  "version": "13.0.0",
+  "version": "1.13.0",
   "description": "A full-screen TV home for Windows: streaming apps, Chrome shortcuts, PC programs, media from this PC, and a remote-first UI.",
   "main": "electron/main.js",
   "author": "Khotso Tsoaela",
@@ -31,7 +31,9 @@
     ],
     "win": {
       "icon": "assets/icon.ico",
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "forceCodeSigning": false
     },
     "nsis": {

@@ -770,7 +770,7 @@
     .specs dd { margin: 8px 0 0; color: var(--muted); max-width: 46ch; }
 
     #run { padding-top: 40px; }
-    .runs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .runs { max-width: 640px; }
     .run {
       background: #10131a;
       border: 1px solid var(--line);
@@ -792,15 +792,6 @@
       font-size: 36px;
     }
     .run p { margin: 0 0 16px; color: var(--muted); }
-    pre {
-      margin: 0;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: #07080b;
-      border: 1px solid var(--line);
-      overflow: auto;
-      font: 14px/1.55 Consolas, "Cascadia Mono", ui-monospace, monospace;
-    }
     .note { margin: 14px 0 0; font-size: 14px; }
     .note a { color: var(--warm); }
     .fine { margin: 22px 0 0; color: var(--faint); font-size: 14px; }
@@ -831,7 +822,7 @@
     .legal { margin-top: 28px; font-size: 13px; color: var(--faint); }
 
     @media (max-width: 980px) {
-      .hero-grid, .story-grid, .runs, .foot, .specs { grid-template-columns: 1fr; }
+      .hero-grid, .story-grid, .foot, .specs { grid-template-columns: 1fr; }
       .specs div, .specs div:nth-child(even) {
         padding: 22px 0;
         border-left: 0;
@@ -898,11 +889,11 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
-          <p class="kicker">Smart TV · version 13</p>
+          <p class="kicker">Smart TV · version 1.13</p>
           <h1>The set is <em>this computer.</em></h1>
           <p class="lede">A 10-foot home screen. Rows, the sites you add, search, and the files on this PC. Open it in a browser, or let the Windows app take the display.</p>
           <div class="hero-actions">
-            <a class="btn btn-fill" data-dl-win href="https://github.com/ktsoaela/smart_tv/releases/latest">Download for Windows</a>
+            <a class="btn btn-fill" data-dl-win href="https://github.com/ktsoaela/smart_tv/releases/latest/download/Smart-TV-Setup.exe">Download for Windows</a>
             <a class="btn btn-line" href="guide.md">Read the guide</a>
           </div>
           <ul class="inputs">
@@ -1144,27 +1135,18 @@
         <div class="center-head">
           <p class="kicker">Run it</p>
           <h2>Open the launcher.</h2>
-          <p>The browser path needs Python 3. The Windows app needs Node.js. Both live in this repository.</p>
+          <p>Run the installer, then open Smart TV from the Start menu or the desktop.</p>
         </div>
         <div class="runs">
-          <article class="run">
-            <p class="os">Browser</p>
-            <h3>This computer</h3>
-            <p>Starts the companion on this machine and opens the launcher. My PC, Chrome shortcuts, wallpaper, volume, and sources need it.</p>
-            <pre><code>py server.py</code></pre>
-            <p class="note">From a TV on your network: <code>py server.py --lan</code></p>
-          </article>
           <article class="run">
             <p class="os">Windows</p>
             <h3>Full-screen app</h3>
             <p>Takes the display. Sites open inside the window, and the remote’s Back closes them. The downloaded exe does not need Node.js.</p>
-            <p><a class="btn btn-fill" data-dl-win id="dl-win-name" href="https://github.com/ktsoaela/smart_tv/releases/latest">Smart-TV-Setup.exe</a></p>
-            <pre><code>npm install
-npm start</code></pre>
+            <p><a class="btn btn-fill" data-dl-win id="dl-win-name" href="https://github.com/ktsoaela/smart_tv/releases/latest/download/Smart-TV-Setup.exe">Smart-TV-Setup.exe</a></p>
             <p class="note"><a href="electron.md">Windows app guide</a></p>
           </article>
         </div>
-        <p class="fine">A demo with no PC features is <code>index.html</code> in the repository. Keys, the network address, and Google TV hardware are in the <a href="guide.md">guide</a>. Source is on <a href="https://github.com/ktsoaela/smart_tv">GitHub</a>.</p>
+        <p class="fine">A demo with no PC features is <code>index.html</code> in the repository. Running it in a browser, keys, the network address, and Google TV hardware are in the <a href="guide.md">guide</a>. Source is on <a href="https://github.com/ktsoaela/smart_tv">GitHub</a>.</p>
       </div>
     </section>
   </main>
@@ -1300,8 +1282,7 @@ npm start</code></pre>
           var assets = data.assets || [];
           var setup = null;
           for (var i = 0; i < assets.length; i++) {
-            var name = String(assets[i].name || "").toLowerCase();
-            if (name.indexOf("setup") !== -1 && name.endsWith(".exe")) {
+            if (/-setup-\d[\w.-]*\.exe$/i.test(assets[i].name || "")) {
               setup = assets[i];
               break;
             }

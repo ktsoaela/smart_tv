@@ -66,6 +66,8 @@ A television gets Google TV from a Google TV Streamer on HDMI, or from a set tha
 
 On the `electron` branch, Smart TV is also a Windows app that takes over the PC like an Android TV box: full screen, optional start with Windows, and streaming in a Chrome kiosk window that the remote's Back closes.
 
+Download the installer: [Smart-TV-Setup.exe](https://github.com/ktsoaela/smart_tv/releases/latest/download/Smart-TV-Setup.exe). To run it from source instead:
+
 ```bash
 npm install
 npm start
